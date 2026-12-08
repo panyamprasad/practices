@@ -1,0 +1,31 @@
+---> CloudWatch
+		1. Cloudwatch is monitoring and observability service in AWS.
+		2. It will help us to monitoring the metrics, logs, alarms and events.
+			Metrics: Metrics means numaric data, it will show the CPU usage and memory size everything.
+			Logs: Lambda logs will find here.
+			Alarms: If anything went wrong it will send the notificaitons.
+
+---> Why use cloudWatch?
+		1. Monitering applicaitons and servers.
+		2. Find the problams early.
+	
+---> When will use cloudWatch?
+		1. If we want to monitor and obeser with resources.
+		2. If we want to alerts if something went wrong.
+		3. If we want debugging if any issue came.
+	
+---> What is the cloudwatch?
+		-- Cloudwatch is monitoring and observability servie in aws. Using this we can monitor metrics, logs, alerts and events.
+
+---> What are the cloudwatch metrics?
+		-- Metrics are numaric data, using this we can find the cpu & memory utilization.
+		
+---> How alerm will work?
+		Alarms are obeserve the metrics, in metrics have any difference or else in cpu used >80% it will send notification. Or logs and event if anything went wrong also notificaion will trigger.
+
+---> Differenc between metrics and cloudwatch?
+		Cloudwatch logs are details text records (errors, request/responds), but metrics are numaric data find cpu/memory utilization.
+
+---> Differenc between cloudWatch and cloudTrail?
+		Cloudwatch using for monitering purpose, cloudTrail use for api activity and security.
+		

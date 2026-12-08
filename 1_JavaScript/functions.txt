@@ -1,0 +1,54 @@
+---> Function
+		There are two types of functions are there.
+			1. Normal Functions
+			2. Arrow functions
+		
+		--> Normal Function:
+				Example:
+					function test(){
+						return console.log("Test");
+					};
+		--> Arror Function:
+				Example:
+					cosnt arrow = () => {
+					console.log('Test');
+					}
+		
+	--> What is difference between normal and arrow funcions:
+			1. In normal fucntions 'this' is the dynamic, it means it's depends on the where the function is called.
+			2. In Arrow function 'this' is lexically bond, it's depends on the where the funciton is defind.
+			3. Normal funciton we have the own aruguments.
+			4. Arrow we don't have the own aruguments, it's refer from the parent function.
+			5. Using normal functions are use the constructor.
+			6. Arrow we can't use the constructor.
+				
+			Example:
+				const obj = {
+				  value: 300,
+				  
+				  normalFun: function(){
+					return console.log("Normal Fun : " + this.value);
+				  },
+				  
+				  arrowFun: () => {
+					console.log("Arrow Fun : " + this.value);
+				  }
+				};
+				obj.normalFun(); // 300
+				obj.arrowFun(); // undefined
+				
+				
+	-->	How the arrow funciton will get the this value?
+		1. In arrow don't have their own this.
+		2. It will inherite the this from outer scope.
+			`Example:
+				const obj = {
+					value : 100,
+					function (){
+						const arrowFun = (){
+							console.log('Arrow : ' this.value);
+						}
+						arrowfun();
+					} 
+				};
+				obj.function();

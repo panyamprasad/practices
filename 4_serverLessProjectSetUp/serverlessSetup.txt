@@ -1,0 +1,82 @@
+---> ServerLess Poject SetUp
+		1. Create Aws account with IAM role
+		2. Create a New IAM User (if not created)
+				If you didn’t create yet:
+				Go to IAM → Users → Add user
+					Name: serverless-deployer
+						Check ✅ Programmatic access
+						Attach policy: AdministratorAccess
+						Download .csv with Access key + Secret key
+		
+		3. We should configure the above keys using the below command.
+			aws configure
+				AWS Access Key ID: <your new key from CSV>
+				AWS Secret Access Key: <your new secret>
+				Default region name: us-east-1
+				Default output format: json
+
+		2. Installing Serverless Framework using the below command
+				npm install -g serverless
+		
+		3. Create a new service using the below command it will create the first serverless service	
+				serverless
+			-- Once run this serveless it will ask the below quesiton like:
+				Creating a new serverless porject
+					Here it will ask different quesitons, as per our requirement we should select it
+		
+		4. If we want we should follow the below link: https://www.serverless.com/framework/docs/tutorial#using-the-serverless-command
+		
+		5. After setUp everything, we should use the below command we can deploy the code to aws.
+			serverless deploy
+			
+		6. This is the manuval process to deployment
+	-------------------------------------------------------------------------------------------------
+	
+	Automatic deployment using the github actions:
+	
+		1. Configure Serverless in Your Project
+		2. Store AWS Credentials in GitHub Secrets
+				Go to your repo → Settings → Secrets and variables → Actions → New repository secret
+					Add:
+						AWS_ACCESS_KEY_ID → your AWS access key
+						AWS_SECRET_ACCESS_KEY → your AWS secret access key
+						(Optional) AWS_REGION → e.g. us-east-1
+				
+		3. Add GitHub Actions Workflow
+				Create a new file:  .github/workflows/deploy.yml
+		
+		4. Commit and Push
+		
+		5. If we get any error in deployment: like below
+				Run npm ci 
+				npm error code E401 
+				npm error Unable to authenticate, 
+				need: BASIC realm="Sonatype Nexus Repository Manager" 
+				npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2025-09-16T08_48_30_705Z-debug-0.log Error: Process completed with exit code 1.
+			
+			--> Follow the bellow steps:
+					- Run the below command in CLI:
+						grep -i "nexus" package-lock.json
+					- rm -rf package-lock.json node_modules
+					- npm install --registry=https://registry.npmjs.org/
+					- git add package-lock.json
+					- git commit -m "Fix: remove nexus registry URLs"
+					- git push
+				
+				The above steps will fix the above error.
+		
+		6. But after this will get one more issue will come like below:
+			-- Error: You must sign in or use a license key with Serverless Framework V.4 and later versions. Please use     "serverless login".
+			-- To fix this issue need to follow the below steps:
+			-- We have to update the deploy.yaml file with the below commands
+					- name: Install Serverless Framework
+						run: npm install -g serverless@3
+				And in serverless.yml add:
+						frameworkVersion: '3'
+						
+		The issue will fix and deployment succesfully done.
+	------------------------------------------------------------------------------------------
+
+
+
+

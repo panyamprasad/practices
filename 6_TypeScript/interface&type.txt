@@ -1,0 +1,22 @@
+---> Interface & type:
+		- Interface and type both are using to define the shape of the data. But there is small difference is there.
+	
+	Interface: Using interface we can define the objects and we can extend and merge it.
+		Ex: interface animal{
+			id: number;
+			name: string;
+			}
+			interface dog extend animal{
+				color: string;
+			}
+			
+	Type: Using type we can define the object, union, primitives and tuples but we can't merge it once we define.
+		Ex: type user = {
+			name: string;
+			id: number;
+			}
+			
+		-- if we need flexibulity we go with type:
+			
+			type id = number | stirng | boolean;  --- union
+			type id = [number, string]; --- tuple

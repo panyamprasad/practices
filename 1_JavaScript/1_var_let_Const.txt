@@ -1,0 +1,64 @@
+Java Script
+
+--->1. What is the difference between var, let and const?
+		Var:
+			1. Var is Function scoped. 
+			2. We can reassing the value and redeclared the same variable.
+			3. Hoisting applicable for this. If we access the variable before initilization it will print undefined.
+			4. We can access the variable inside the function and outside the function.
+				Example:
+					var a =10;
+					var a = 20; // redeclaraion is possible.
+		Let:
+			1. Let is blocked scope.
+			2. Hoisting is applicable, but if we access the variable before initilization it will throw error.
+			3. Reassign is possible, but Redeclaration is not possible.
+				Example:
+					let a = 10;
+					let a = 20; // Redeclaration not possible give error 'a' already declared.
+		const:
+		`	1. Const is also blocked scope, it is work as similar to let.
+			2. It will also get the reference error below initialized.
+			3. Redeclaration not possible.
+			4. But we can't reassign the value for const variable.
+			5. But we can reassign the values , add new values for array and objects. Because it will store in memory.
+				Example:
+					const arr = [1,2,3]
+					arr[0] = 100;
+					arr.push(4);
+					outPut = [100,2,3,4]
+					
+    ---------------------------------------------------------------------
+	
+--->2. What is Hoisting?
+		Hoisting is a javaScript mechanism, It will applicable both variables and functions, it means at compile time the varibale and function declaration is coming to the top of the scope. It is called Hoisting.
+		Ex:
+			1. If any variable, we can declared as a 'var', so we can access before initilazation it will print Undefined.
+				console.log(a); // undefined
+				var a = 10;
+
+			2. But 'let' and 'const' it will give the reference error.
+				console.log(b); // ❌ ReferenceError
+				let b = 20;
+
+			3. And functions also Hoisting is applicable, so we can access before initilization. It will work.
+				greet(); // ✅ Works fine
+
+				function greet() {
+				  console.log("Hello!");
+				}
+				--------------------------
+				sayHi(); // ❌ TypeError: sayHi is not a function
+				
+				var sayHi = function () {
+				  console.log("Hi!");
+				};
+
+	---------------------------------------------------------------------
+	
+--->3. What is the result of the below expression?
+		[] + []
+		
+			1. It will return as the empty string.
+			2. Why because in javaScript when we use the + operation in between in two arrays, by default it will convert as the string using the .toString(). So it will return as empty string.
+			

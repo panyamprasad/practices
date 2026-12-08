@@ -1,0 +1,66 @@
+---> Basic NodeJs
+	--> What is NodeJs?
+		1. NodeJs is a runtime environment, It will use the v8 engine.
+		2. NodeJs is use the javaScript for backend development.
+		3. And It's single thread and even driven. In event loop it's handle the multiple phases like(setTimeout, setImmideate, callBack, microTasks etc..).
+		4. In nodeJs use the NPM packages, it has the millions of in build packages.
+		5. so Overall nodeJs is scalable ans fast.
+		
+	--> Why NodeJs will use?
+		1. It is faster ans scalable.
+		2. It is used javaScript for development.
+		3. It have the v8 engine.
+		4. It's easy to learn
+		5. It's open source
+		6. It's used for serverless architectre.
+		7. It's used for microService architectre.
+		8. It's used for API development.
+		
+	--> Sample example for server creation:
+		const http = require("http");
+		const server = http.createServer((req, res) =>{
+			res.end("Server creating");
+		})
+		server.listen(3000, () => {
+			console.log("http://localhost:3000");
+		});
+	    -------------------------------------------------------------------------
+		
+	-->Explain different phases in event loop?
+		In NodeJs event loop is mechanisam of handle the asynchrouns operations.
+		there are multiple phases are there to handle this.
+			1. timers: In this phase the call back function like setTimeout, setImmideate and setIntervel are execcuted.
+			2. I/o: In this phase call back function will execute the input operations like reading a file or network.
+			3. pull: In this face event loop will get the new I/o events and execute it.
+			4. check: In this face the setImmideate will execute.
+			5. Close: In this face verify the all pending task and do the close the all events.
+			6. Microtasks: In this face It will execute the Promise, and process.netTick task will execute.
+		Note: The event loop is never ending loop, it will keep running until the process  is terminated.
+		Example:
+			console.log("Start");
+			setTimeout(() => {
+				console.log("SetTimeout");
+			}, 0);
+			process.nextTick(() => {
+				console.log("process.nexttick");
+			});
+			setImmideate(() => {
+				console.log("Process.SetImmideate");
+			});
+			Promise.resolve.then(() => {
+				console.log("Process.Promise");
+			});
+			console.log("end");
+		--------------------------------------------------------------------------------------
+	
+	---> What is the different between setImmideate and process.netTick?
+		 Both are using in event loop to handle the asynchrouns operations. But small different is there.
+		 1. process.nextTick will execute immediate after complete the execution of sync operations.
+		 2. but setImmideate will execute in check phase in the event loop.
+		 3. Compare to both process.netTick will have the high periority.
+		 4. So process.nextTick will always run first if both are in the same phase.
+		---------------------------------------------------------------------------------------
+		
+		
+		 
+		

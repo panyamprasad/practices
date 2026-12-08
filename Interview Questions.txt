@@ -1,0 +1,92 @@
+--- First Interview (Hitachi) ---
+---> 1. What is the disAdvantages of Lambda?
+		1. Max Lambda execution time is only 15 min. If increase more than this it will give the time out error.
+		2. Cold Start: It means if any lambda we didn't used for a while, it will go to the sleep mode, after some time we try to start it will take little more time for execution. Because it will start from scarch.
+		3. Max Memory size is 10gb for lambda allocation, if required more than this it will throw the error.
+		4. Deployment package size max 10mb, if required more we should store the data using s3.
+	
+----> 2. How to storage the file in S3? What is the process?
+		1. First we have to create the bucket, where we have to store the files.
+		2. In S3 we use key to define the filepath.
+		3. We have to read the file form the local system or application useing the fs - filesystem.
+		4. Use the s3 sdk or presigned Url we can upload the file to bucket.
+		5. Once uploaded the file is stored as a object in s3.
+		6. By defalut files are private. If we want we can make it public or genarate the presigned url if we want to share or access it.
+		
+---> 3. What is the closure?
+		A Closure allows an innerfunction to access the variables from it's outerscope, even the outerscope function scope execution is completed. This is possible because javascript keeps a reference outerscope in memory.
+		
+		For Example: We have the accountOpening funciton with minimum balance, after function execution is done, but it will return inner functions like deposit, withDraw, balanceEnquiry still have the access to get balance through the Closure. That's way the balance is stays in the memory.
+
+---> 4. How to remove the duplicates from array using the closer?
+			function removeDuplicat(){
+				let seen = new Set();
+				
+				return function(arr){
+					let unique = [];
+					for(let value of arr){
+						if(!seen.has(value)){
+							seen.add(value);
+							unique.push(value);
+						}
+					}
+					return unique;
+				};
+			}
+			const uniquevalue = removeDuplicat();
+			console.log(uniquevalue([1,1,2,2,3,3,4,4,5,5]))
+	--------------------------------------------------------------------
+--- Second Interview (Sonoto)---
+---> 1. What are the Lambda Layers?
+		1. Lambda layers are nothing but it is common code, or common libraries, we can share this entire project where we need it.
+		2. For example if we have the common utilities and dependencies in multiple lambda functiions, we can kept this in single file or folder we can use this across all the files, this is called layers.
+		3. Main use of layers are reduce the duplicate code.
+		4. Improve the performance.
+		5. Reduce the deployment package size.
+
+---> 2. How you are debugging the logs?
+		Debugging the logs in multiple ways depending on the stage.
+			1. In local development will use the console.log and find the errors.
+			2. For aws lambda, I check the logs in cloudWatch.
+			3. This way I can find and fix  the issues quickely.
+	
+---> 3. How node will work? if it is single threaded?
+		1. NodeJs is single threaded, but it will handle the asynchonous operations without blocking the code using the event loop.
+		2. In the event loop it have the multiple phases to handle the asynchonous operations. The phases are like below:
+			timerphase: this phase event loop execute the setTimout and setIntervels
+			inputPhase: This phase event loop execute the all input callbacks.
+			PollPhase: This phase it will poll the new input operations like reading files or network calls.
+			CheckPhase: This phase setImmediate will execute.
+			microTasks: This phase promises, asysn/await functions will execute.
+		3. Like this nodeJs will work.
+	
+---> 4. Challenging task?
+---> 5. Brif Introducation?
+---> 6. Remove the duplicates from array, and sort the result based on the duplicate value count?
+			const arr = [3, 1, 2, 3, 4, 2, 2, 5, 1, 3];
+			
+			const result = [...new Set(arr)]
+			.sort((a, b) => arr.filter(x => x === b).length - 
+							arr.filter(x => x === a).lenght
+				);
+			console.log(result);
+--------------------------------------------------------
+--- Third Interview ---
+		
+---> 1. What is index in db?
+		1. Index is another way to get the data from the db.
+		2. Basically we are fetch the data from dynamoDB useing the partitionKey and sortKey.
+		3. But sometimes we have to use the other fields or attributes. 
+		4. That time the index will use. 
+		5. They are two types of index are there.
+			1. Global Secondary Index : Use this we can use different Partition and different sort key and will get the data.
+			2. Local Secondary Index : Here same Partition key but different sort key will use.
+		
+		The main use of index is: Increase the performance and Instand of scaning full table will get the result.
+		
+---> 2. What is Redis how will connect? how to stroe data in Redis? What is difference between Redis/DynamodDB?
+---> 3. What are microServices? How microServie work? How will connect with each other? And if one service fail how will connect with that service?
+
+	Jyoshnaprasad@#$&0129		
+		
+		

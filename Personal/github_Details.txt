@@ -1,0 +1,27 @@
+Windows Credentials:  Control Panel\User Accounts\Credential Manager
+
+Hyniva
+
+	Git Hub credentials:
+		UN : PrasadPanyam
+		PW : Manjubabu@2803
+
+VCM
+	Okta
+		UN : vpanyam@vcm.com
+		PW : Helloprasad$1070
+		
+	Git Hub credentials:
+		UN : panyava-hyniva
+		PW : Vcm$1070
+	
+	JIRA 
+		UN: vpanyam@vcm.com
+		PW: Hellovcm@1070
+		
+		
+
+	
+	
+	
+

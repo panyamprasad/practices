@@ -1,0 +1,4 @@
+How to run the teConfig files in parameter store:
+
+go to the cloudFormation --> Search with function Name: global and the file will come -->
+Select and go to the --> update stack --> make a direct update

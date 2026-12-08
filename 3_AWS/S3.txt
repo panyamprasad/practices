@@ -1,0 +1,20 @@
+---> S3
+		1. S3 is object stroage servie in aws.
+		2. We can use this we can store and retrive the data from anywhere.
+		3. We can store any number of data, there is no limit.
+		4. And pay only what we use.
+
+---> Why use S3?
+		1. Scalable: Store unlimitted data.
+		2. Secure: Using IAM permission so it is secure.
+		3. Durable: It have the 99.9999% durabulity.
+		4. Cheap: Pay only what we used.
+		5. Flexible: Store staic websites, logs and backups.
+
+---> When use S3?
+		1. We can store large files, and it has the unlimitted data.
+		2. Mainly for disater recovery will use it.
+	
+---> What is max size to upload?
+		 Max will upload 5gb. But multipart upload it will support 5TB.
+		 

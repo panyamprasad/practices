@@ -1,0 +1,24 @@
+---> Modules:
+		--> Module is the reuseable piece of code, we can import and export where we need in project level.
+		--> Modules are way to organize the small parts.
+		--> There are two types of modules are there
+				--> 1. Core modules
+				--> 2. User modules
+				
+		--> Core Module:
+			-- Core modules are build-in module in node, we can use them without installing any additional packages. like 		http, url, fs, path etc.
+		--> User Module:
+			-- User modules are created by user , we can create our own moduels, and we can use it where we need.
+				Ex: custom modules, third-party modules etc.
+		-------------------------------------------------------------------------------
+---> Module System:
+		--> In node we have the two types of module system are thre.
+			1. commonJs.
+			2. ES6 module.
+		
+		--> Common Js: It is older nodeJs module system using the .require and export.module for import and export purpose.
+		--> ES6 is latest node module system, using the import/ export keywords.
+		--> And commonJs doing the synchoronus  loading, ES6 is do the asynchronous loading.
+		--> In commonJs file extention using .js, but in ES6 .js and .mjs both will work.
+		--> CommonJs will work on all type of node verisons, but ES6 will work after v12+.
+		---------------------------------------------------------------------------------

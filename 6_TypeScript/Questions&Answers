@@ -1,0 +1,204 @@
+---> 1. What is typeScript?
+	 Answer:
+		1. TypeScript is super set of JavaScript. It means it will provide the extra features on top of JavaScript.
+		2. Mainly it will verify the type.
+		3. And we can find the errors at compile time insted of run time.
+		4. Ex:
+			let age: number = 25;  // ✅ Correct
+			age = "twenty";        // ❌ Error: Type 'string' is not assignable to type 'number'
+		
+		5. In nodeJs, typeScript is compiled to normal javascript using the tsc.
+	----------------------------------------------------------------------------
+	
+---> 2. Why do you use TypeScript insted of JavaScript?
+	 Answer:
+		TypeScript provide some extra features compare to JS.
+		1. Avoid the runtime error. - When we compile the code then we get to now the errors.
+		2. Make code easier to maintain - Ts tell us what a variable or function should contain.
+		3. Better AutoCompletion - It means in editor it will suggent the proper names and methods etc.
+		4. Scalability - Large projects become easier to handle.
+	----------------------------------------------------------------------------
+	
+---> 3. How to you run the TypeScript in NodeJs?
+	 Answer:
+		1. Frist we have to install the typeScript.
+			npm install -g typeScript
+		2. Create the .ts file
+		3. Compile the file - tsc app.ts
+		4. Then  we have to run the file using the below command
+			node app.ts
+	----------------------------------------------------------------------------
+	
+---> 4. What are the types are there in TypeScript?
+		1. String
+		2. Number
+		3. Boolean
+		4. any
+		5. unknown
+		6. void
+		7. null/undefined
+		8. Object
+		9. Array
+		10. tuple
+		11. enum
+		Ex:
+			let name: String = 'Prasad';
+			let age: number = 54;
+			let isMember: boolean = true;
+			let skills: String[] = ['js', 'ts', 'aws'];
+	----------------------------------------------------------------------------
+	
+---> 5. What is difference between "any" and "unknown"?
+		What is any?
+			1. When we use 'any', typeScript turn off the type checking for that variable.
+			2. It means we can assign any value, and we can use it any way.
+			3. But it's not safety.
+			Ex:
+				let data: any;
+				data = 10;
+				data = "hello";
+				data = true;
+
+				data.toUpperCase(); // ✅ works (even if data is not a string)
+				
+			👉 TypeScript won't complain, but it might give error at run time.
+
+			
+		What is Unknown:
+			1. Unkown also similar to any, we don't have type checking.
+			2. But typeScript forces us to check type before using it. 
+			3. It's safer version of any.
+			Ex:
+				let value: unknown;
+
+				value = 10;
+				value = "hello";
+
+				value.toUpperCase(); // ❌ Error: Object is of type 'unknown'
+			
+			👉 Using 'Unknown' we can identify the type at compile time.
+	----------------------------------------------------------------------------
+	
+---> 6. What is Interface? When to use? Why to Use?
+		Interface is a way to define the shape or structure of an object. And It have the properties and their types.
+		Ex:
+			interface Person: {
+				name: string;
+				age: number;
+				isActive?: boolean // ? means it is optional..
+			}
+			
+			const person1: Person = {
+				name: 'Prasad',
+				age: 38
+			}
+		
+		Why to use:
+			1. Consistency: It means every developer should follw the same object struture.
+			2. Auto Compilation: In IDE shows the property suggestions.
+			3. Avoid runtime errors.
+			4. Reusability: We can use same object in different places.
+			
+		When to use:
+			1. To define the data moduels like User, Product, Employee etc.
+			2. To define the functions or API response shapes.
+			3. Passing the data between layers we can apply same structure.
+		
+		🌍 Real-Time Example (Node.js + TypeScript)
+			🧱 Step 1 — Define Interface (Data model)
+				
+				export interface User{
+					id: number,
+					name: string,
+					email?: string,
+					isActive: boolean
+				}
+			
+			⚙️ Step 2 — Use it in your Service Layer
+				
+				import { User } from '../../';
+				
+				export function getUser(id:number): User{
+					try{
+						return{
+							id,
+							name: 'prasad',
+							email: 'prasad@gmail.com',
+							isActive: true
+						}
+					}catch(){
+					}
+				};
+				
+			🚀 Step 3 — Use it in Express Route (Controller)
+			
+				import express from 'express';
+				import { getUser } from '../../';
+				const router = express.Router();
+				
+				router.get("/users/:id", {req, res) => {
+					const id = parseInt(req.params.id);
+					const user = getUser(id);
+					res.json(user);
+				};
+				
+				export default router;
+	----------------------------------------------------------------------------
+	
+---> 6. What is type?
+		1. It is similar to interface and we can define the union and interseciton also.
+		2. For type safety, code readability and reuseability purpose we use this.
+		3. If we need custom datatypes like objects, arrays etc.
+		4. If we want to create union & Intersection types.
+		 Ex:
+			let value = 'string' | number;
+			value = 'Prasad';
+			value = 54
+			value = true; // give the error.
+			
+		5. If we want to combine the types also we can use this.
+		 Ex:
+			type Person = {
+				name : string
+			};
+			
+			type Contact = {
+				email: string
+			};
+			
+			type Employee = Person & Contact;
+			
+			const emp : Employee = {
+				name: 'Prasad',
+				emial: 'prasad@gmail.com'
+			};
+	----------------------------------------------------------------------------
+
+---> 7. What are the union & Intersection types?
+		Union:
+			We can assign the multiple types for variables use this.
+			let value = string | number | boolean;
+		
+		Intersection:
+			We can combine the multiple types to single type.
+			Ex:
+				type Person = {
+					name : string
+				};
+				
+				type Contact = {
+					email: string
+				};
+				
+				type Employee = Person & Contact;
+	----------------------------------------------------------------------------
+
+---> What is the Cors? Why use this? And in NodeJs how will implement this?
+
+	 
+		
+		
+			
+			
+		
+		

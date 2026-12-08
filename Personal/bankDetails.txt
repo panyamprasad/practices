@@ -1,0 +1,21 @@
+Card Details:
+	4153820017883503
+	02/32
+	958
+
+
+Bank Details:
+	Acc NO: 919010044043388
+	IFSC: UTIB0002179
+	CUSTOMER ID: 890958727
+	PASSWORD: Helloprasad@2803
+	
+	
+IPPB:
+	Acc Number - 000910158079
+	Customer   - 6034940447
+	DOB		   - 01/06/1989
+	Mob Number - 9703655633
+	Sukanya MPIN - 2001
+	
+	

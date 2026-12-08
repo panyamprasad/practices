@@ -1,0 +1,16 @@
+How to Upload Notification Email Templates
+-------------------------------------------
+	1.	Create a new Git branch using the corresponding ticket number.
+
+	2.	Check out the new branch and make the necessary changes related to the email templates.
+
+	3.	Once the changes are complete, commit them to the branch.
+
+	4.	Create a .zip file that includes the following:
+
+			index.js file
+
+			Three template folders: Updated, Otp, and SignUp
+
+	5.	Upload the generated .zip file to the ses_template_creation Lambda function.
+

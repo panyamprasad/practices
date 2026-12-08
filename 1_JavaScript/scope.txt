@@ -1,0 +1,52 @@
+--> Scope
+		Scope is nothing but it's accessibility of variables, functions and objects.
+		There are total three tyeps of scopes are there.
+			1. Global Scope: It means we can access the variables form the any where from the code.
+			2. Function Scope: It means we can access the variables in side the funciton only.
+			3. Bloked Scope: It means we can access the variables inside the block. It means if we define the varible as let or conse, we can access it only inside the block.
+		
+		Examples:
+			let globalVar = "Global Scope";
+			function test(){
+			  let functionVar = 'Function Scope'
+			  console.log('Global Var : '+ globalVar);
+			  console.log('Funciton Var : '+ functionVar);
+			  
+			  if(functionVar){
+				let blockedVar = 'Blocked Scope'
+				console.log('Blocked Var : '+ blockedVar);
+			  }
+			  // console.log('Blocked Var : '+ blockedVar); -- Can't access the blocked var
+			}
+
+			test();
+			console.log('GlobalVar : ' + globalVar);
+			// console.log('FuncitonVar:' + funcitonVar); -- Can't access the funciton var
+			// console.log('Blocked Var : '+ blockedVar); -- Can't access the blocked var
+			
+	Laxical Scope:
+		Laxical scope is we can access the variables form the outer function to inner function, but from inner to outer not possible. It's called Laxical scope.
+		Examples:
+			function outer(){
+			  let a = 100;
+			  function inner(){
+				let b = 400;
+				console.log('a+b : ', (a+b));
+			  }
+			  inner();
+			  // console.log('a+b : ', (a+b)); -- it's not possible
+			};
+			outer();
+		
+	Closers:
+		1. Closer is a funciton
+		2. Closers means, if a function access the variable from the outer scope even if the funciton execution is complete, it's called as the closer.
+		3. Uses: Data privacy, maintaining state, and callbacks.
+		4. Real world exampls: Bank accounts (PrivateVariables in modules).
+		Example:
+	
+	Difference b/w Closer and Sope:
+		Scope is accessibility of variables.
+		But Closer also we can access the variables as well as it will remember the variabls even after funcion execution done.
+
+				

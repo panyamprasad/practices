@@ -1,0 +1,66 @@
+---> FileSystem (fs):
+		1. fs is inbuild feature in nodeJs.
+		2. Use this we can read, write, update, delete and rename the file names, in both synchronously and synchronously.
+		   Examples:
+					const fs = require('fs');
+					fs,readFile('', 'utf-8', (res, err) =>{
+						console.log("File data : ", res.length);
+						if(err) throw err;
+					});
+		--------------------------------------------------------------------
+--> Stream:
+		1. Stream is nothing but way to handle the file. Using the stream we can read file piece by piece instend of loading all the data at once.
+		2. It is useful for large file like audio/video or network file etc.
+		
+		NodeJs have four different types of streams are there.
+			1. Readable --> Reading the data
+			2. Writable --> Writing the data
+			3. Duplex --> Both read and write the data
+			4. Transform --> Update the data
+		
+		// Example:
+			const fs = require('fs');
+			const fileStream = fs.createReadStream('', 'utf-8');
+			
+			fileStream.on('data', chunk => {
+				console.log(chunk.length);
+			});
+			fileStream.on('End', (){
+				console.log('Completed');
+			});	
+		-----------------------------------------------------------------------
+---> What is different b/w .readFile and crateReadStream()?
+		Both are using for reading the file, but a small different is there.
+		1. .readFile() method using for small files, it's load the data at a time in memory.
+		2. .createReadStream() method using for large file like audio/video, but here we get the data piece by piece instend of loading all data at once.
+
+---> What is different b/w buffer and stream?	
+		//Buffer:
+			1. Buffer is temporary storage in memory.
+			2. It hold the binary data when read/write the file.
+			3. Once it's done it will process.
+		//Stream:
+			1. Stream will work as a pipeline.
+			2. In will load the data piece by piece instend of load all at once.
+			3. It will use of large files.
+		-----------------------------------------------------------------------
+	
+---> Interveiw Questions:
+		1. What is the fs module in Node.js?
+		2. Difference between fs.readFile and fs.readFileSync?
+			👉 Answer:
+					fs.readFile → Asynchronous (non-blocking, uses callback).
+
+					fs.readFileSync → Synchronous (blocking, waits until file read).
+					
+		3. Difference between readFile and createReadStream?
+			👉 Answer:
+					readFile → Loads entire file into memory at once (not good for large files).
+
+					createReadStream → Reads file in chunks (efficient for big files).
+		
+		4. What are Streams in Node.js FS?
+		
+		
+		
+	

@@ -1,0 +1,56 @@
+---> Frameworks
+		1. Framesworks are provide structure, organization and common utilites for develop web applicaitons and web api's.
+		2. It is help develper to build applications in faster.
+		3. Advantages:
+			a. Productvity
+			b. Communinity
+			c. Security
+			d. Performance
+		4. In nodeJs ExpressJs is popular framework.
+	
+---> ExpressJs:
+		1. ExpressJs is a simple and powerful framework in nodeJs.
+		2. It is help us to build web servers and web api's.
+		3. ExpressJs provide routing, middleware to build web applicaitons in faster and cleaner way without using the plain http methods.
+	
+---> Why Choose ExpressJs?
+		I'd choose expressJs because we can build web applications in simple and faster way using the rounting and middleware's without using the plain http methods. And it's have the huge npm modules.
+			1. simple and fast
+			2. routing -- Handle multiple url's
+			3, middleware -- Use the auth, logging, and error handling
+			4. fixable -- use small and largs apps
+			5. ecoSystem -- It has the huge Npm pacakges
+
+---> Middleware:
+		1. Middleware is a function in expressJs. It will run between request and response.
+		2. It will modify the request and run the logic (like authentication or logging) and it's decide whther should continue or stop the execution.
+		3. The middleware pattern is 3 parameters (req, res, next).
+		
+		There are different types of the middleware's are there in expressjs.
+		1. Build-in middleware : It has differnt build-in middleware are there like express.json(), express.static().
+		2. Error handling middleware : Error handling will define with four aruguments (res, req, err, next)
+		3. Third-party middleware: These are install from npm packages. Use this for CORS related things.
+		4. Custom middleware : If we need we can crate our own custom middlewares for logging purpose and authenticaiton.
+	
+	
+What is the Framework?
+		Framework is a supporting struture, it will provide the structure, organization, and common utilites to devlop the web applications and web api's in faster way.
+		In nodeJs we have the mutliple framewroks are there.. But expressJs is most popular framework in nodeJs.
+	Advantages: The mail advantages of framwork ise:
+				Productvity, performance, community and security
+			
+What is the expressJs?
+		Expressjs is simple and powerfull framework, using this we can build web servers and web api's.
+		ExpreseJs provide the routing and middleware to develop web api's in simple and cleaner way without using the plain http methods.
+		
+Why choose ExpressJS?
+		I will choose expressJs because using the routing and middleware to develop the api's in faster and clener way without using the plain http methods.
+		Mainly it is  1. simple and powerful, provide routing and middleware and it have the huge ecoSystem it means millions of npm packages.
+
+What is the middleware:
+		Middleware is the function in expressJs, it will run between request and response. It will handle request and execute the reaming funcitonality like authentication and routng and verify logging and dicide weathere should contione of skip the exectuoin.
+		Thre are different types of middleware are there:
+			1. Build-in middleware :
+			2. Error handling middleware :
+			3. thrid party middleware :
+			4. custom middleware :

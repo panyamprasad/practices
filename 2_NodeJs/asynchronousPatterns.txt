@@ -1,0 +1,29 @@
+---> Asynchronous Patterns:
+		--> Asynchronous patterns are held on three different patterns.
+			1. Callbacks:
+				-- Callback is first async pattern in nodeJs.
+				-- One function is passed as a arugument in another function.
+				-- The problam is there is multiple async operations are hell on callback.
+			
+			2. Promises:
+				-- To avoid the callback hell, promises is introduced.
+				-- Makes the code clener using the .then() and .catch() methods.
+				-- But still long chain so it's hard to read the code.
+			
+			3. Asyn/Await:
+				-- To avoid the aboe two problam nodeJs introduced asyn/await.
+				-- It will handle the async operations similar to sync operations.
+				-- Using the try catch for error handiling.
+	
+		--> Onliner:
+				Callback is came first but causing the callback hell, and avoid this came promises and mulitple chains happen due to this hard to read the code, so to avoid this two problams cam asyn/await, it's handle the async operations similar to sync way, and use the try catch block.
+		------------------------------------------------------------------------------------------------
+	
+		--> How does nodeJs achieve the scalability of mullti core systems?
+			1. Using the worker-thread and clustter we can achieve the scalability and multi core system.
+			2. Worker-Thread:
+				1. Using worker thread we can run the task parllal, inside a single thread process. So it will handle hevey tasks.
+			3. Cluster:
+				1. Ussing cluster we can handle multiple cpu core processes, so we can handle multiple requests at a time.
+		------------------------------------------------------------------------------------------------
+			

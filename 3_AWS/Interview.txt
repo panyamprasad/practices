@@ -1,0 +1,26 @@
+--->Can you describe your experience with Node.js and how you've utilized it in your projects?
+
+	Throughout my career as a Full Stack Developer, I have accumulated over 8.5 years of experience, with a significant focus on Node.js. My journey began while working on various projects where I designed and developed scalable microservices and web applications.
+	One of my notable projects was at Hyniva, where I served as a Senior Developer. In this role, I utilized Node.js to create RESTful APIs that facilitated seamless communication between the front-end and back-end components of our applications. The APIs were designed with best practices in mind, ensuring they were efficient and secure.
+	Additionally, I have experience implementing serverless architecture using AWS Lambda and API Gateway. This approach not only enhanced the scalability of our applications but also reduced operational costs. I designed APIs that could handle varying loads without compromising performance.
+	In my recent project with Victory Capital Management, I further honed my skills in Node.js by developing APIs that interacted with DynamoDB for data storage. This experience taught me the importance of optimizing database queries to ensure quick data retrieval and maintain application performance.
+	Moreover, I have integrated various third-party libraries into my Node.js applications, which extended their functionality and improved user experience. My approach always emphasizes writing clean, maintainable code, which is crucial for long-term project success.
+	
+---> How do you ensure high-quality code and what testing methodologies do you follow?
+---> What you have experience for AWS services?
+---> Describe a challenging project you've worked on and how you overcame obstacles?
+
+---> Self Introducation?
+		1. I have around 8.5 years of experience as a software developer. Mainly I have experience in JavaScript, typeScript and nodJs, And I have experience in flutter to develop mobile applciaitons.
+		2. Throughout my carrer I've been involved in designing and develping the backend services and restfull api's. 
+		3. And integrated the third-party servies like Salesforce or pershing etc. I have the hands-on experience in sql databases.
+		4. I always focus on clean, maintainable and redable code.
+		5. In my previous role mainly I focus on refactoring the existing code, and writing the unit testcases using the chai and mocha to improve the code coverage to cover the sonarQube issues.
+		6. And helping the team members to resolve the issues and bugs, or if they face any challenges.
+		7. I have participating the producation release to quickly addressing the issues.
+		8. Going forword, I am looking for opportunities where I can take owner ship end to end solutions, and I want to contribute in challenging projects.
+		
+		// I my recent role as a sernior devloper in Hyniva, I have worked on nodeJs and aws services, using this to develp the microservicesa and Restful api's.
+		// I also used aws services like lamnda apitgat dynamodb etc to build theservie applicaions, it will help improve the perofrmacne and scalalbil/
+		// for exam in recetnt pro vcm I have useing the aws servie api gat cloud dynam etc to buil ser archt and wokred dynamoDb to storing and reti the data  it isll give mthe good perofrmanc and less cost and more fast.
+		

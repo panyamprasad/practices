@@ -1,0 +1,68 @@
+ ---> Authentication & Security
+		--> Authentication:
+				Authentication is the process of identify the use identity.
+				Present interconnected world, web api's security is not a optional it is a mandetory. So user Authenticaiton is mandetory to provide the access for api's.
+			
+			--> Benefits:
+				--> Identity verification: It means verify the use data and identity.
+				--> Acces Control: Retrict the api's, and provide access to authrorized users only.
+				--> Data protection: Data security form unauthorized users.
+			--------------------------------------------------------------------
+		
+		--> Authorization:
+				Authorization means what action user can perform. It means based on the user role we can provide the permission.
+				for Examples: Admin can do the all actions (update, delete, create), but normal users have only read access. It's called a authrorization.
+			--------------------------------------------------------------------
+		
+		--> Password Security:
+				- Password security is mandetory we can't save the plain password in the db.
+				- Before store the password in db we should use the hashing algoritham  like bcrypt and orgon2 convert the password into irreversible string.
+			---------------------------------------------------------------------
+			
+---> Types of authentications:
+		--> Basic authentication:
+				1. Basic Authenticaion send the userName, password encoded in base64 on every request.
+				2. It is simple but not secure.
+				3. Only for simple api's not producation.
+				
+		--> Session based authentication:
+				1. When user login, the server creates a sessionId and store the user details in DB or memory.
+				2. Server gives this sessionId to the browser or cookie.
+				3. On every request, the browser should send this sessionID, and server verify this ID and identify the user.
+				4. Uses:
+						1. Using for tredentional API's.
+						2. When we control both frontend and backend use this.
+		
+		--> JWT authentication:
+				1. After login, server creates a JWT token with user data. This token includes user details like userID, role.
+				2. Each and every request user should send this JWT token in headers along with request body.
+				3. Server verify this token and give the proper response to the user.
+				4. User:
+						1. MicroServices, API's  and React & Angular.
+			
+		--> OAuth 2.0 token:
+				1. It is a authorization framework, Using this we can access third-party application from the service provider without using the username and password.
+				2. Instend of sharing the user details we can get the application access and resources.
+				3. Examples: Google, github or any social networks.
+			------------------------------------------------------------------------------------
+		
+---> Common Interview Questions:
+		1. What is difference between Authenticaiton & Authorization?
+		2. What is difference between Session and JWT authentication?
+		3. What is OAuth 2.0?
+		4. What are the genaral approach to securing the login system?
+			Ans: 
+				1. http
+				2. Password security
+				3. JWT/Session
+				4. Input validation
+				5. Helmet etc...
+		
+		5. How do you secure JWT in nodeJs?
+			Ans:	
+				1. Always sending JWT's over https to keep them secure.
+				2. Always use the strong secret key's from environment variables.
+				3. Verify the token on every requst, and use the refresh token for logout.
+	
+				
+			

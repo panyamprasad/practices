@@ -1,0 +1,56 @@
+---> EventLoop:
+		1. JavaScript is a single thread. It is means it will execute one task at a time.
+		2. JavaScript is a synchronous, it means it will execute code line by line.
+		3. JavaScript is a asynchronous also, some of the tasks will execute at backend. 
+		4. For example setTimeout, promises, aysn/awit like this tasks will run in backend, until then it will wait in callback queue.
+		5. Event loop is a mechanisam it will check, call stack once it's done, it will execute call back queue.
+		
+		Example: 
+			console.log('Start');
+			setTimeout(() => {
+				console.log('SetTimeout');
+			}, 0);
+			Promise.resolve.then(() => {
+				console.log('Promise');
+			});
+			console.log("End");
+		Output: Start, end, promise, setTimeout
+		Explantion:
+			1. Here first it will execute the synchronous code, it means start and end.
+			2. Then it will check the call stack and call back queue.
+			3. Before call back it will check the call Stack and execute the Promise.
+			4. Then finally it will execute the call back as the SetTimeout.
+	-------------------------------------------------------
+	Promises:
+		1. Promise is a object using to handle the asynchronous opertaions.
+		2. Handle the asynchronous operations using .then for succss and .catch method is failure.
+		3. It has the three states:
+					1. Processing -- Inporgress of work
+					2. Fulfilling -- Complete and success of resulut.
+					3. Rejected -- Failure.
+			
+		Example:
+				function featchData(){
+				  return new Promise((resolve, reject) =>{
+					setTimeout(() => {
+					  resolve("Data Recevied");
+					}, 10);
+				  });
+				}
+
+				featchData()
+				  .then(data =>(console.log(data)));
+	---------------------------------------------------------
+	Async/ Await
+		1. Async/Await is used to handle the asynchronous operations in cleaner way.
+		2. Insted of .then and .catch we can use the try catch block to handle the operations.
+		3. Await tell the javascript to wait until the Promise is done, and it will execute remaing lines of code.
+	---------------------------------------------------------
+	What is difference b/w Async/await and Promises?
+		1. Using Promise we can handle the asynchronous operations.
+		2. async/await is just cleaner way to handle the promises.
+		3. In promises .then and .catch to handle the success and error. 
+		4. In async/await using try/ catch block to handle the error.
+		
+		
+		

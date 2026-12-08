@@ -1,0 +1,32 @@
+Kyc doc upload after econcent:
+	EndPOint: https://qa.investorapi.vcm.com/document-manager/document
+		
+Final Submit for marketplace account after KYC doc upload in MSR:
+	Kyc fail SR creation: 
+		KYCClientDocumentSubmit
+			EndPOint: /application/msr/kyc/client/document/submit
+			
+After KYC softfail Approve:
+After BD/PEP Approve:
+
+--> openAccountBulkPreprocess
+--------------------------------------------------------------
+After PR Approve:
+	brokeragePrincipalReviewApproval --> processPershingAccount
+
+PR Approve is success.. Internal we trigger below Lambda.. It will push the accout to pershing:
+	Lamnda:
+		asyncProcessingTrigger(this lambda will trigger form this table -- vcmSFMemberProfileUpdateTrigger)
+		Repo: 
+			vcm-sf-forward-sync
+
+	Lambda:
+		openBrokerageAccountAsyncTrigger --> openPershingAccount (Genaration Account Number) 
+
+	Lambda: (Documents transfer to NetX)
+		brokerageKYCDocumentUpload --> BrokerageNAOKYCAlbDocUpload
+		Repo:
+			nao-applicaiton-management
+--------------------------------------------------------------
+
+

@@ -1,0 +1,26 @@
+---> CloudFormation:
+		1. CloudFormation is a infrastruture as a code service in aws.
+		2. We can define the infrastruture details like lambda, ec2, dynamoDB, s3 etc in Yaml or json file.
+		3. When we upload this file in cloud, cloudformation will create these resources automatically.
+	
+---> Why use CloudFormation?
+		1. We don't have to create or update the resources manuvally in console.
+		2. Same infrastruture need in multiple environment like dev, qa, stage and prod.
+		3. Github can store the multiple version of infrastruture.
+		4. CloudFormation can understand the how to create the resources.
+
+---> When will use cloudFormation?
+		1. If we need same infrastruture in multiple environments like dev,qa,stage and prod will use cloudformation.
+		2. When we need automtic deployment like ci/cd.
+		3. And if we want multiple resources, then will prefer cloudformation.
+
+---> Why do we use cloudformation insted of manuval creation?
+		- It is automatic process, reduce the errors, control the mutiple versions and environment consitent.
+
+---> Stacks & Templates?
+		- Template is nothing but json or yaml file, we can define all the resources here.
+		- Stacks is the full collection of resources those resources are created from template.
+
+---> What is changeSet?
+		- ChangeSet is nothing but it is review of changes those what we have done in the template, before deployment it will review to us.
+	
